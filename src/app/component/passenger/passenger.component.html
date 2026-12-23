@@ -1,11 +1,15 @@
 <div class="passenger-container">
 
-    <h4>{{ totalCheckIn }}/{{ passengerArray.length }}</h4>
+    <div class="row">
+        <div class="col-md-6 offset-3">
+            <h4>{{ totalCheckIn }}/{{ passengerArray.length }}</h4>
 
 
-    <div class="passenger-list">
-        <div class="passenger-list-item" *ngFor="let passenger of passengerArray">
-            {{ passenger.fullname }}
+            <div class="passenger-list">
+                <div class="passenger-list-item" *ngFor="let passenger of passengerArray">
+                    {{ passenger.fullname }}
+                </div>
+            </div>
         </div>
     </div>
 
