@@ -1,0 +1,51 @@
+<div class="passenger-card">
+
+    <div class="card-body">
+
+        <div *ngIf="isEditMode; else viewMode">
+            <input type="text" class="form-control" [value]="editName" (input)="editName = $any($event.target).value"
+                placeholder="Enter passenger name">
+        </div>
+
+        <ng-template #viewMode>
+            <h4>
+                <span class="status-dot" [class.checked]="passenger.checkedIn">
+                </span>
+                {{ passenger.fullname }}
+            </h4>
+        </ng-template>
+
+        <p>
+            <strong>Check In Date:-</strong>
+            <span *ngIf="passenger.checkInDate; else notChecked">
+                {{ passenger.checkInDate | date:'mediumDate' }}
+            </span>
+
+            <ng-template #notChecked>
+                Not checked in yet
+            </ng-template>
+        </p>
+
+        <p>
+            Childrens:- {{ passenger.children?.length || 0 }}
+        </p>
+
+    </div>
+
+    <div class="card-footer">
+
+        <button class="edit-btn" *ngIf="!isEditMode" (click)="onEdit()">
+            Edit
+        </button>
+
+        <button class="edit-btn" *ngIf="isEditMode" (click)="onDone()">
+            Done
+        </button>
+
+        <button class="remove-btn" [disabled]="isEditMode" (click)="onRemove()">
+            Remove
+        </button>
+
+    </div>
+
+</div>

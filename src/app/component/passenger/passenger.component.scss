@@ -1,0 +1,30 @@
+.passenger-container {
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 0 15px;
+}
+
+h4 {
+  font-weight: bold;
+  margin-bottom: 25px;
+}
+
+.passenger-list {
+  margin-bottom: 35px;
+}
+
+.passenger-list-item {
+  padding: 18px 30px;
+  border: 1px solid #ddd;
+  font-size: 20px;
+  background: #fff;
+  margin-bottom: 5px;
+}
+
+.passenger-list-item:first-child {
+  border-radius: 8px 8px 0 0;
+}
+
+.passenger-list-item:last-child {
+  border-radius: 0 0 8px 8px;
+}
